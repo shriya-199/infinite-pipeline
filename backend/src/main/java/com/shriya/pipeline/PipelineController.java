@@ -1,6 +1,3 @@
-public class PipelineController {
-    
-}
 package com.shriya.pipeline;
 
 import com.shriya.pipeline.dto.CreatePipelineRequest;
@@ -34,14 +31,18 @@ public class PipelineController {
     @GetMapping("/pipelines/{id}")
     public PipelineStatusResponse status(@PathVariable String id) {
         PipelineRun run = pipelineService.get(id);
-        if (run == null) throw new RuntimeException("Pipeline not found: " + id);
+        if (run == null) {
+            throw new RuntimeException("Pipeline not found: " + id);
+        }
         return new PipelineStatusResponse(run.id, run.status);
     }
 
     @GetMapping("/pipelines/{id}/logs")
     public List<String> logs(@PathVariable String id) {
         PipelineRun run = pipelineService.get(id);
-        if (run == null) throw new RuntimeException("Pipeline not found: " + id);
+        if (run == null) {
+            throw new RuntimeException("Pipeline not found: " + id);
+        }
         return run.getLogsSnapshot();
     }
 }
