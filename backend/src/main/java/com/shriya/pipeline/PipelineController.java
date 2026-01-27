@@ -34,7 +34,10 @@ public class PipelineController {
         if (run == null) {
             throw new RuntimeException("Pipeline not found: " + id);
         }
-        return new PipelineStatusResponse(run.id, run.status);
+        return new PipelineStatusResponse(
+        run.id, run.status, run.repositoryUrl, run.branch, run.command,
+        run.createdAt, run.startedAt, run.finishedAt
+        );
     }
 
     @GetMapping("/pipelines/{id}/logs")

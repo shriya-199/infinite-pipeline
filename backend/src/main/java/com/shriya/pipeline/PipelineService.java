@@ -2,6 +2,7 @@ package com.shriya.pipeline;
 
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.UUID;
@@ -15,13 +16,15 @@ public class PipelineService {
 
     public PipelineRun createAndStart(String repoUrl, String branch, String command, Map<String, String> envVars) {
         String id = UUID.randomUUID().toString().replace("-", "").substring(0, 12);
-        PipelineRun run = new PipelineRun(id);
+
+        PipelineRun run = new PipelineRun(id, repoUrl, branch, command, envVars);
         store.put(id, run);
 
         run.addLog(ts() + "Queued pipeline...");
 
         executor.schedule(() -> {
             run.status = PipelineStatus.RUNNING;
+            run.startedAt = Instant.now(); // ✅ ADD
             run.addLog(ts() + "Starting pipeline runner");
             run.addLog(ts() + "Repo: " + safe(repoUrl));
             run.addLog(ts() + "Branch: " + safe(branch));
@@ -36,6 +39,7 @@ public class PipelineService {
         executor.schedule(() -> {
             run.addLog(ts() + "BUILD SUCCESS ✅");
             run.status = PipelineStatus.SUCCESS;
+            run.finishedAt = Instant.now(); // ✅ ADD
         }, 8, TimeUnit.SECONDS);
 
         return run;
