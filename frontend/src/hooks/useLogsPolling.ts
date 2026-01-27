@@ -43,9 +43,10 @@ export function useLogsPolling(pipelineId?: string, status?: string) {
 
     // Poll every 1.5s while running
     timerRef.current = window.setInterval(() => {
-      if (status === "RUNNING") {
+      if (status === "RUNNING" || status === "QUEUED") {
         fetchLogs();
-      }
+        }
+
     }, 1500);
 
     return () => {

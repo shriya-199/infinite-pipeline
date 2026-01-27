@@ -1,25 +1,22 @@
-package com.shriya.pipeline;
-
-import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 public class PipelineRun {
-    public final String id;
 
-    public volatile PipelineStatus status;
+    public String id;
+    public String repositoryUrl;
+    public String branch;
+    public String command;
+    public Map<String, String> envVars;
 
-    public final String repositoryUrl;
-    public final String branch;
-    public final String command;
-    public final Map<String, String> envVars;
+    public PipelineStatus status;
 
-    public final Instant createdAt;
-    public volatile Instant startedAt;
-    public volatile Instant finishedAt;
+    public LocalDateTime startTime;
+    public LocalDateTime endTime;
 
-    private final List<String> logs = new ArrayList<>();
+    public List<String> logs = new ArrayList<>();
 
     public PipelineRun(String id, String repositoryUrl, String branch, String command, Map<String, String> envVars) {
         this.id = id;
@@ -27,15 +24,13 @@ public class PipelineRun {
         this.branch = branch;
         this.command = command;
         this.envVars = envVars;
-        this.createdAt = Instant.now();
         this.status = PipelineStatus.QUEUED;
+
+        // 🔥 SET START TIME
+        this.startTime = LocalDateTime.now();
     }
 
-    public synchronized void addLog(String line) {
-        logs.add(line);
-    }
-
-    public synchronized List<String> getLogsSnapshot() {
-        return new ArrayList<>(logs);
+    public void addLog(String log) {
+        logs.add(log);
     }
 }

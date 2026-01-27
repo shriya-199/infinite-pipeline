@@ -36,11 +36,12 @@ public class PipelineService {
         executor.schedule(() -> run.addLog(ts() + "Step 2/3: Running build command..."), 4, TimeUnit.SECONDS);
         executor.schedule(() -> run.addLog(ts() + "Step 3/3: Collecting artifacts..."), 6, TimeUnit.SECONDS);
 
-        executor.schedule(() -> {
-            run.addLog(ts() + "BUILD SUCCESS ✅");
-            run.status = PipelineStatus.SUCCESS;
-            run.finishedAt = Instant.now(); // ✅ ADD
-        }, 8, TimeUnit.SECONDS);
+       executor.schedule(() -> {
+        run.addLog(ts() + "BUILD SUCCESS ✅");
+        run.status = PipelineStatus.SUCCESS;
+        run.endTime = LocalDateTime.now();   // 🔥 FIX
+    }, 8, TimeUnit.SECONDS);
+
 
         return run;
     }

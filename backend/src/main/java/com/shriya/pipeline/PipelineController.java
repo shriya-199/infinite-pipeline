@@ -41,11 +41,11 @@ public class PipelineController {
     }
 
     @GetMapping("/pipelines/{id}/logs")
-    public List<String> logs(@PathVariable String id) {
-        PipelineRun run = pipelineService.get(id);
-        if (run == null) {
-            throw new RuntimeException("Pipeline not found: " + id);
-        }
-        return run.getLogsSnapshot();
+public List<String> getLogs(@PathVariable String id) {
+    PipelineRun run = pipelineService.get(id);
+    if (run == null) {
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Pipeline not found");
     }
+    return run.logs;   // 🔥 MUST be List<String>
+}
 }
