@@ -7,13 +7,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
 import { usePipelineStatus } from "@/hooks/usePipelineStatus";
-import { useLogStream } from "@/hooks/useLogStream";
+import { useLogsPolling } from "@/hooks/useLogsPolling";
 
 export default function PipelineExecution() {
   const { pipelineId } = useParams<{ pipelineId: string }>();
   const { toast } = useToast();
   const { pipeline, isLoading, error, refetch } = usePipelineStatus(pipelineId);
-  const { logs, isConnected, error: logError } = useLogStream(pipelineId, pipeline?.status);
+const { logs, isConnected, error: logError } =
+  useLogsPolling(pipelineId, pipeline?.status);
 
   const copyPipelineId = () => {
     if (pipelineId) {
